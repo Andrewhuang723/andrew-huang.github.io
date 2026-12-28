@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Article · Andrew Huang</title>
+<meta name="description" content="An article by Andrew Huang.">
+<meta property="og:title" content="Article · Andrew Huang">
+<meta property="og:description" content="An article by Andrew Huang.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Cpath d='M6 8q3 9 10 11t10 6' fill='none' stroke='%23e6f5c8' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><nav aria-label="Main"><a href="index.html">Andrew Huang</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="articles.html" aria-current=page>Articles</a><a href="resume.html">Resume</a><a href="https://github.com/Andrewhuang723">GitHub</a></nav></header>
+<div class="head band"><div class="narrow">
+<a class="back" href="articles.html">← All articles</a>
+<h1 id="title">Loading…</h1>
+<p class="sub" id="summary"></p>
+<div class="tags light" id="tags"></div>
+<p class="pinfo" id="info"></p>
+</div></div>
+<main class="band"><article class="narrow prose post" id="body"></article>
+<nav class="narrow pnext" aria-label="More articles"><a href="articles.html">← All articles</a></nav>
+</main>
+<footer class="band end"><div class="in">
+<h2 class="sec">Get in touch</h2>
+<p>I’m looking for battery modelling, simulation and data science roles in Australia.</p>
+<div class="links">
+<a href="https://github.com/Andrewhuang723">GitHub</a>
+<!-- To add these, fill in the address and move the line out of this comment:
+<a href="mailto:you@example.com">Email</a>
+<a href="https://www.linkedin.com/in/your-name">LinkedIn</a>
+-->
+</div>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<script>
+{
+const MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const nice=d=>{const[y,m,dd]=d.split('-');return `${+dd} ${MON[m-1]} ${y}`};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const label=t=>esc(t);
+
+const slug=new URLSearchParams(location.search).get('a')||'';
+const $=i=>document.getElementById(i);
+const fail=m=>{$('title').textContent='Article not found';$('body').innerHTML=`<p>${m} <a href="articles.html">See all articles</a>.</p>`};
+if(!/^[a-z0-9-]+$/.test(slug))fail('This link doesn’t point to an article.');
+else fetch('articles/index.json',{cache:'no-cache'}).then(r=>r.json()).then(all=>{
+ const a=all.find(x=>x.slug===slug);if(!a)return fail('This article isn’t listed.');
+ document.title=`${a.title} · Andrew Huang`;
+ $('title').textContent=a.title;$('summary').textContent=a.summary||'';
+ $('tags').innerHTML=(a.tags||[]).map(t=>`<a class="tag" href="articles.html?tag=${encodeURIComponent(t)}">${label(t)}</a>`).join('');
+ $('info').innerHTML=`Posted <time datetime="${esc(a.date)}">${nice(a.date)}</time>`;
+ return fetch(`articles/${slug}.md`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(md=>{
+  $('body').innerHTML=marked.parse(md.replace(/^---[\s\S]*?---\s*/,'').replace(/^\s*#\s[^\n]*\n+/,''));
+  const mins=Math.max(1,Math.round(md.split(/\s+/).length/220));$('info').innerHTML+=` · ${mins} min read`;
+ });
+}).catch(()=>fail('The article could not be loaded.'));
+}
+</script>
+</body>
+</html>

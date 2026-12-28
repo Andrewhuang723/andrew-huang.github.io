@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Articles · Andrew Huang</title>
+<meta name="description" content="Articles by Andrew Huang on battery modelling, simulation and machine learning.">
+<meta property="og:title" content="Articles · Andrew Huang">
+<meta property="og:description" content="Articles by Andrew Huang on battery modelling, simulation and machine learning.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Cpath d='M6 8q3 9 10 11t10 6' fill='none' stroke='%23e6f5c8' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><nav aria-label="Main"><a href="index.html">Andrew Huang</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="articles.html" aria-current=page>Articles</a><a href="resume.html">Resume</a><a href="https://github.com/Andrewhuang723">GitHub</a></nav></header>
+<div class="head band"><div class="narrow center">
+<h1>Articles</h1>
+<p class="sub">Notes on battery modelling, simulation and machine learning</p>
+</div></div>
+<main class="band"><div class="narrow">
+<nav class="tags filters" id="filters" aria-label="Filter articles"></nav>
+<div class="plist" id="list"><p class="empty">Loading articles…</p></div>
+</div></main>
+<footer class="band end"><div class="in">
+<h2 class="sec">Get in touch</h2>
+<p>I’m looking for battery modelling, simulation and data science roles in Australia.</p>
+<div class="links">
+<a href="https://github.com/Andrewhuang723">GitHub</a>
+<!-- To add these, fill in the address and move the line out of this comment:
+<a href="mailto:you@example.com">Email</a>
+<a href="https://www.linkedin.com/in/your-name">LinkedIn</a>
+-->
+</div>
+</div></footer>
+<script>
+{
+const MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const nice=d=>{const[y,m,dd]=d.split('-');return `${+dd} ${MON[m-1]} ${y}`};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const label=t=>esc(t);
+
+const tag=new URLSearchParams(location.search).get('tag');
+fetch('articles/index.json',{cache:'no-cache'}).then(r=>r.json()).then(all=>{
+ all.sort((a,b)=>b.date.localeCompare(a.date));
+ const tags=[...new Set(all.flatMap(a=>a.tags||[]))];
+ const f=document.getElementById('filters');
+ if(tags.length)f.innerHTML=`<a class="tag" href="articles.html"${tag?'':' aria-current="true"'}>All</a>`+tags.map(t=>`<a class="tag" href="articles.html?tag=${encodeURIComponent(t)}"${t===tag?' aria-current="true"':''}>${label(t)}</a>`).join('');
+ const shown=all.filter(a=>!tag||(a.tags||[]).includes(tag));
+ document.getElementById('list').innerHTML=shown.length?shown.map(a=>{
+  const ext=!!a.url, href=ext?a.url:`article.html?a=${encodeURIComponent(a.slug)}`;
+  return `<div class="pcard"><a class="plink" href="${esc(href)}"${ext?' target="_blank" rel="noopener"':''}><article>
+<h2>${esc(a.title)}${ext?' <span class="ext">↗</span>':''}</h2>
+<div class="pmeta"><p>${esc(a.summary)}</p><p class="date">Posted <time datetime="${esc(a.date)}">${nice(a.date)}</time>${ext&&a.site?` on ${esc(a.site)}`:''}</p></div>
+</article></a>
+<div class="tags">${(a.tags||[]).map(t=>`<a class="tag" href="articles.html?tag=${encodeURIComponent(t)}">${label(t)}</a>`).join('')}</div></div>`}).join('')
+  :'<p class="empty">No articles yet. The first one is on its way.</p>';
+}).catch(()=>{document.getElementById('list').innerHTML='<p class="empty">Articles could not be loaded.</p>'});
+}
+</script>
+</body>
+</html>
