@@ -36,6 +36,8 @@
 -->
 </div>
 </div></footer>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
 <script>
 {
@@ -55,8 +57,17 @@ else fetch('articles/index.json',{cache:'no-cache'}).then(r=>r.json()).then(all=
  $('tags').innerHTML=(a.tags||[]).map(t=>`<a class="tag" href="articles.html?tag=${encodeURIComponent(t)}">${label(t)}</a>`).join('');
  $('info').innerHTML=`Posted <time datetime="${esc(a.date)}">${nice(a.date)}</time>`;
  return fetch(`articles/${slug}.md`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(md=>{
-  $('body').innerHTML=marked.parse(md.replace(/^---[\s\S]*?---\s*/,'').replace(/^\s*#\s[^\n]*\n+/,''));
-  const mins=Math.max(1,Math.round(md.split(/\s+/).length/220));$('info').innerHTML+=` · ${mins} min read`;
+  // Keep $...$ and $$...$$ maths away from Markdown, then render it with KaTeX
+  const math=[];
+  let src=md.replace(/^---[\s\S]*?---\s*/,'').replace(/^\s*#\s[^\n]*\n+/,'')
+   .replace(/\$\$([\s\S]+?)\$\$/g,(_,t)=>{math.push([t,true]);return `\n\nMATHX${math.length-1}X\n\n`})
+   .replace(/\$([^$\n]+?)\$/g,(_,t)=>{math.push([t,false]);return `MATHX${math.length-1}X`});
+  let html=marked.parse(src).replace(/<p>MATHX(\d+)X<\/p>|MATHX(\d+)X/g,(_,a,b)=>{const[t,d]=math[a??b];
+   try{return katex.renderToString(t,{displayMode:d,throwOnError:false})}catch(e){return esc(t)}});
+  const b=$('body');b.innerHTML=html;if(a.lang)b.lang=a.lang;
+  b.querySelectorAll('img').forEach(i=>{i.loading='lazy';if(!i.alt)return;const f=document.createElement('figure');i.replaceWith(f);f.append(i);const c=document.createElement('figcaption');c.textContent=i.alt;f.append(c)});
+  b.querySelectorAll('p:has(> figure)').forEach(p=>p.replaceWith(...p.childNodes));
+  const cjk=(md.match(/[\u3400-\u9fff]/g)||[]).length,words=md.replace(/[\u3400-\u9fff]/g,' ').split(/\s+/).filter(Boolean).length,mins=Math.max(1,Math.round(cjk/400+words/220));$('info').innerHTML+=` · ${mins} min read`;
  });
 }).catch(()=>fail('The article could not be loaded.'));
 }

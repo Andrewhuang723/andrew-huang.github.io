@@ -150,3 +150,7 @@ main>.in>.proj:first-child{border-top:0;padding-top:0}
 .post th,.post td{border:1px solid var(--rule);padding:6px 12px;text-align:left}
 .post hr{border:0;border-top:1px solid var(--rule)}
 main>.pnext{margin-top:40px}
+.post figure{margin:24px 0}.post figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.post figure img{background:#fff;padding:8px}
+.post .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.post:lang(zh){line-height:1.85;letter-spacing:.01em}

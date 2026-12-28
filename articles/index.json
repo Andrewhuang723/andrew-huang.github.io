@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "slug": "battery-management-system",
+    "title": "Battery Management System (BMS)",
+    "summary": "電池狀態估計：為什麼 SOC 無法被精準量測，以及庫侖計數法的誤差來源。",
+    "date": "2026-12-24",
+    "tags": ["Battery", "BMS"],
+    "lang": "zh-Hant"
+  }
+]
