@@ -154,6 +154,7 @@ main>.pnext{margin-top:40px}
 .post figure img{background:#fff;padding:8px}
 .post .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
 .post:lang(zh){line-height:1.85;letter-spacing:.01em}
-.contact{display:flex;flex-wrap:wrap;gap:4px 0;margin-top:18px;font-size:16px;color:#dcebe4;max-width:none}
-.contact>*{padding:4px 0}.contact>*+*::before{content:"·";margin:0 12px;color:#7fa99d}
-.contact a{color:var(--lime);text-decoration:none}.contact a:hover{text-decoration:underline}
+.contact{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:6px;font-size:16.5px;color:#dcebe4}
+.contact li{display:flex;align-items:center;gap:12px}
+.contact svg{width:18px;height:18px;flex:none;color:var(--lime)}
+.contact a{color:#fff;text-decoration:none;overflow-wrap:anywhere}.contact a:hover{text-decoration:underline;text-decoration-color:var(--coral)}
