@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Designing electrolytes with graph neural networks · Andrew Huang</title>
+<meta name="description" content="Predicts electrolyte conductivity and searches for the best solvent blend.">
+<meta property="og:title" content="Designing electrolytes with graph neural networks · Andrew Huang">
+<meta property="og:description" content="Predicts electrolyte conductivity and searches for the best solvent blend.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Cpath d='M6 8q3 9 10 11t10 6' fill='none' stroke='%23e6f5c8' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><nav aria-label="Main"><a href="index.html">Andrew Huang</a><a href="about.html">About</a><a href="projects.html" aria-current=page>Projects</a><a href="resume.html">Resume</a><a href="https://github.com/Andrewhuang723">GitHub</a></nav></header>
+<div class="head band"><div class="in">
+<a class="back" href="projects.html">← All projects</a>
+<h1>Designing electrolytes with graph neural networks</h1>
+<p class="sub">Predicts electrolyte conductivity and searches for the best solvent blend.</p>
+<div class="tags light"><a class="tag" href="projects.html?tag=ml">Machine learning</a><a class="tag" href="projects.html?tag=chemistry">Chemistry</a><a class="tag" href="projects.html?tag=python">Python</a></div>
+<p class="pinfo">Updated <time datetime="2025-03-08">8 Mar 2025</time> · <a href="https://github.com/Andrewhuang723/MolSets">github.com/Andrewhuang723/MolSets</a></p>
+</div></div>
+<main class="band"><div class="in">
+<div class="proj">
+<div>
+<p>I built on MolSets, a published model that predicts properties of molecular mixtures. I used it to search for battery electrolytes. I added a directed message-passing network that predicts the ionic conductivity of a salt in a blend of solvents, and a dashboard that uses that network to search for the blend with the highest conductivity.</p>
+<p class="tools">Python, PyTorch Geometric, RDKit, SciPy, Dash, Plotly</p>
+<a class="go" href="https://github.com/Andrewhuang723/MolSets">View MolSets</a>
+<p class="cite">Based on Zhang et al., <a href="https://doi.org/10.1103/PRXEnergy.3.023006">PRX Energy 3, 023006 (2024)</a>.</p>
+</div>
+<ol class="steps" aria-label="What the dashboard does">
+<li><b>Predict</b><span>Choose a salt, its concentration and up to six solvent fractions, and get the predicted conductivity in mS/cm.</span></li>
+<li><b>Screen</b><span>Differential evolution searches the solvent fractions, which must add up to one, for the highest conductivity.</span></li>
+<li><b>Map</b><span>Contour maps show how conductivity changes as you vary two solvents or the salt concentration.</span></li>
+</ol>
+</div>
+
+<nav class="pnext" aria-label="More projects"><a href="projects.html">← All projects</a><a href="project-qspr.html">Next: Predicting molecular properties from structure →</a></nav>
+</div></main>
+<footer class="band end"><div class="in">
+<h2 class="sec">Get in touch</h2>
+<p>I’m looking for battery modelling, simulation and data science roles in Australia.</p>
+<div class="links">
+<a href="https://github.com/Andrewhuang723">GitHub</a>
+<!-- To add these, fill in the address and move the line out of this comment:
+<a href="mailto:you@example.com">Email</a>
+<a href="https://www.linkedin.com/in/your-name">LinkedIn</a>
+-->
+</div>
+</div></footer>
+
+</body>
+</html>

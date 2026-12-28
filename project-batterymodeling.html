@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physics-based cell parameter fitting · Andrew Huang</title>
+<meta name="description" content="PyBaMM tools that fit a cell model to lab data, then simulate cycling and storage.">
+<meta property="og:title" content="Physics-based cell parameter fitting · Andrew Huang">
+<meta property="og:description" content="PyBaMM tools that fit a cell model to lab data, then simulate cycling and storage.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Cpath d='M6 8q3 9 10 11t10 6' fill='none' stroke='%23e6f5c8' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><nav aria-label="Main"><a href="index.html">Andrew Huang</a><a href="about.html">About</a><a href="projects.html" aria-current=page>Projects</a><a href="resume.html">Resume</a><a href="https://github.com/Andrewhuang723">GitHub</a></nav></header>
+<div class="head band"><div class="in">
+<a class="back" href="projects.html">← All projects</a>
+<h1>Physics-based cell parameter fitting</h1>
+<p class="sub">PyBaMM tools that fit a cell model to lab data, then simulate cycling and storage.</p>
+<div class="tags light"><a class="tag" href="projects.html?tag=battery">Battery</a><a class="tag" href="projects.html?tag=simulation">Simulation</a><a class="tag" href="projects.html?tag=python">Python</a></div>
+<p class="pinfo">Updated <time datetime="2025-06-25">25 Jun 2025</time> · <a href="https://github.com/Andrewhuang723/BatteryModeling">github.com/Andrewhuang723/BatteryModeling</a></p>
+<p class="badge">Adopted by 1 BESS company and 2 automakers</p></div></div>
+<main class="band"><div class="in">
+<div class="proj">
+<div>
+<p>Command-line tools built on PyBaMM, an open-source battery simulator. They tune a cell model’s parameters until its simulated voltage matches lab measurements. The fitted model can then run long cycling and storage studies, with optional growth of the SEI layer that slowly uses up lithium.</p>
+<p class="tools">Python, PyBaMM, SciPy, pandas</p>
+<a class="go" href="https://github.com/Andrewhuang723/BatteryModeling">View BatteryModeling</a>
+</div>
+<ul class="steps cmd" aria-label="Scripts in the repository">
+<li><b>run_optimization.py</b><span>Fit chosen parameters to measured voltage and capacity data.</span></li>
+<li><b>run_DOE.py</b><span>Sweep parameters on a grid and compare each voltage curve with the data.</span></li>
+<li><b>run_cycle_experiment.py</b><span>Cycle the cell repeatedly while updating the SEI parameters.</span></li>
+<li><b>run_calendar_experiment.py</b><span>Simulate capacity lost during storage.</span></li>
+</ul>
+</div>
+
+<nav class="pnext" aria-label="More projects"><a href="projects.html">← All projects</a><a href="project-molsets.html">Next: Designing electrolytes with graph neural networks →</a></nav>
+</div></main>
+<footer class="band end"><div class="in">
+<h2 class="sec">Get in touch</h2>
+<p>I’m looking for battery modelling, simulation and data science roles in Australia.</p>
+<div class="links">
+<a href="https://github.com/Andrewhuang723">GitHub</a>
+<!-- To add these, fill in the address and move the line out of this comment:
+<a href="mailto:you@example.com">Email</a>
+<a href="https://www.linkedin.com/in/your-name">LinkedIn</a>
+-->
+</div>
+</div></footer>
+
+</body>
+</html>

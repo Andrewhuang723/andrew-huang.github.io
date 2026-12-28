@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Predicting molecular properties from structure · Andrew Huang</title>
+<meta name="description" content="A graph neural network that predicts critical temperature, solubility and orbital energies.">
+<meta property="og:title" content="Predicting molecular properties from structure · Andrew Huang">
+<meta property="og:description" content="A graph neural network that predicts critical temperature, solubility and orbital energies.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Cpath d='M6 8q3 9 10 11t10 6' fill='none' stroke='%23e6f5c8' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><nav aria-label="Main"><a href="index.html">Andrew Huang</a><a href="about.html">About</a><a href="projects.html" aria-current=page>Projects</a><a href="resume.html">Resume</a><a href="https://github.com/Andrewhuang723">GitHub</a></nav></header>
+<div class="head band"><div class="in">
+<a class="back" href="projects.html">← All projects</a>
+<h1>Predicting molecular properties from structure</h1>
+<p class="sub">A graph neural network that predicts critical temperature, solubility and orbital energies.</p>
+<div class="tags light"><a class="tag" href="projects.html?tag=ml">Machine learning</a><a class="tag" href="projects.html?tag=chemistry">Chemistry</a><a class="tag" href="projects.html?tag=python">Python</a></div>
+<p class="pinfo">Updated <time datetime="2023-11-02">2 Nov 2023</time> · <a href="https://github.com/Andrewhuang723/Graph-Based-QSPR">github.com/Andrewhuang723/Graph-Based-QSPR</a></p>
+</div></div>
+<main class="band"><div class="in">
+<div class="proj">
+<div>
+<p>A graph neural network that reads a molecule as atoms and bonds, then predicts properties such as critical temperature, solubility parameters and orbital energies.</p>
+<div class="figs"><div><b>0.90</b><span>R² on critical temperature</span></div><div><b>26 K</b><span>mean absolute error</span></div></div>
+<p class="tools">Python, PyTorch, DGL</p>
+<a class="go" href="https://github.com/Andrewhuang723/Graph-Based-QSPR">View Graph-Based-QSPR</a>
+</div>
+<div><svg id="tc" role="img" aria-label="Scatter plot of predicted against reference critical temperature. Most points lie close to the diagonal."></svg><p class="tools" style="margin-top:4px">A random sample from the 2,079 test molecules. A few above 1,300 K fall outside the chart.</p></div>
+</div>
+
+<nav class="pnext" aria-label="More projects"><a href="projects.html">← All projects</a><a href="project-ecm.html">Next: Battery ageing with uncertainty →</a></nav>
+</div></main>
+<footer class="band end"><div class="in">
+<h2 class="sec">Get in touch</h2>
+<p>I’m looking for battery modelling, simulation and data science roles in Australia.</p>
+<div class="links">
+<a href="https://github.com/Andrewhuang723">GitHub</a>
+<!-- To add these, fill in the address and move the line out of this comment:
+<a href="mailto:you@example.com">Email</a>
+<a href="https://www.linkedin.com/in/your-name">LinkedIn</a>
+-->
+</div>
+</div></footer>
+<script>
+{
+const F=[[0,100.0,100.0,100.0],[25,98.65,98.37,98.77],[50,98.08,97.82,98.23],[100,97.28,96.87,97.55],[200,96.17,95.5,96.59],[300,95.2,94.41,95.64],[400,94.33,93.46,94.96],[500,93.6,92.51,94.28],[600,92.94,91.83,93.6],[700,92.34,91.14,93.05],[800,91.78,90.46,92.64],[900,91.21,89.78,92.1],[1000,90.7,89.24,91.55],[1100,90.2,88.56,91.14],[1200,89.71,88.01,90.74],[1300,89.24,87.6,90.33],[1400,88.82,87.06,89.92],[1500,88.38,86.51,89.51],[1600,87.93,85.97,89.1],[1700,87.5,85.42,88.69],[1800,87.09,85.01,88.28],[1900,86.66,84.47,87.87],[2000,86.26,84.06,87.6],[2100,85.86,83.51,87.19],[2200,85.44,82.97,86.78],[2300,85.03,82.56,86.51],[2400,84.62,82.02,86.1],[2500,84.24,81.61,85.83],[2600,83.84,81.2,85.56],[2700,83.43,80.65,85.15],[2800,83.04,80.25,84.88],[2900,82.66,79.7,84.47],[3000,82.28,79.29,84.2],[3100,81.89,78.88,83.79],[3200,81.48,78.34,83.51],[3300,81.1,77.93,83.11],[3400,80.73,77.52,82.83],[3500,80.35,77.11,82.56],[3600,80.0,76.7,82.15],[3700,79.61,76.29,81.88],[3800,79.23,75.89,81.61],[3900,78.84,75.48,81.2],[4000,78.5,75.07,80.93],[4100,78.11,74.39,80.52],[4200,77.74,73.84,80.25],[4300,77.35,73.3,79.84],[4400,76.96,72.75,79.56],[4500,76.53,72.21,79.29],[4600,76.08,71.66,79.02],[4700,75.65,71.25,78.61],[4800,75.22,70.71,78.34],[4900,74.84,70.3,78.07],[5000,74.39,69.75,77.66],[5100,74.01,69.35,77.38],[5200,73.57,68.94,77.11],[5300,73.14,68.53,76.84],[5400,72.72,68.12,76.57],[5500,72.33,67.71,76.29],[5600,71.93,67.3,75.89],[5700,71.55,66.89,75.48],[5800,71.15,66.49,75.2],[5900,70.78,66.08,74.8],[6000,70.42,65.8,74.39],[6100,70.02,65.4,73.84],[6200,69.65,64.99,73.43],[6300,69.28,64.71,73.02],[6400,68.94,64.31,72.75],[6500,68.59,64.03,72.34],[6600,68.26,63.76,71.93],[6700,67.93,63.35,71.66],[6800,67.61,63.08,71.25],[6900,67.28,62.81,70.98],[7000,66.98,62.53,70.57],[7100,66.67,62.26,70.3],[7200,66.38,61.99,70.03],[7300,66.08,61.72,69.75],[7400,65.79,61.44,69.35],[7500,65.5,61.17,69.07],[7600,65.26,61.04,68.8],[7700,64.98,60.76,68.53],[7800,64.71,60.49,68.26],[7900,64.46,60.22,67.98],[8000,64.19,59.95,67.71]],T=[[708,720],[843,901],[652,628],[577,599],[551,541],[600,617],[537,556],[615,601],[803,802],[814,733],[610,609],[600,570],[652,671],[766,739],[606,612],[524,505],[844,843],[910,923],[712,843],[503,490],[701,690],[705,626],[675,661],[827,828],[926,910],[622,654],[649,618],[916,837],[768,767],[885,905],[658,630],[624,647],[738,745],[728,727],[763,745],[923,929],[657,615],[620,608],[557,539],[620,623],[733,714],[587,580],[618,598],[560,538],[732,709],[732,733],[742,726],[788,756],[671,735],[602,603],[807,770],[750,717],[613,599],[736,734],[800,789],[641,621],[792,782],[746,745],[792,830],[648,647],[653,640],[723,655],[910,902],[573,591],[740,716],[664,609],[622,599],[608,586],[550,531],[618,588],[720,707],[748,755],[452,422],[583,571],[835,834],[771,816],[540,544],[732,766],[819,773],[707,692],[785,820],[902,856],[630,627],[707,717],[747,728],[556,531],[537,510],[579,556],[514,522],[631,622],[309,287],[883,873],[832,898],[883,917],[743,779],[752,729],[600,591],[689,671],[618,609],[623,611],[685,643],[800,795],[437,469],[604,582],[758,783],[929,951],[749,714],[845,905],[844,795],[571,555],[540,514],[928,937],[578,563],[995,1019],[693,680],[631,639],[723,680],[678,700],[995,962],[629,612],[1012,1005],[854,869],[671,644],[490,477],[695,716],[537,509],[638,606],[779,776],[758,743],[801,801],[840,796],[614,589],[859,836],[680,680],[693,694],[927,899],[1114,1098],[721,739],[701,693],[874,877],[663,664],[741,730],[545,582],[805,773],[614,579],[638,621],[762,744],[849,826],[788,798],[610,598],[628,599],[694,687],[814,799],[705,650],[472,478],[635,620],[729,728],[695,691],[695,703],[1010,1014],[724,722],[963,1065],[893,903],[813,778],[672,676],[489,482],[1017,1040],[638,614],[929,942],[948,909],[763,779],[518,509],[751,728],[691,677],[850,848],[904,919],[646,627],[916,930],[1008,956],[705,695],[625,642],[541,524],[481,483],[675,679],[705,699],[570,546],[522,506],[646,635],[667,663],[839,834],[639,669],[745,727],[882,828],[753,738],[668,612],[650,639],[627,603],[882,895],[627,612],[910,984],[728,719],[716,704],[898,846],[970,946],[573,536],[1115,1074],[701,669],[734,769],[744,736],[594,571],[757,769],[664,646],[453,401],[895,876],[490,489],[626,606],[781,742],[801,806],[670,649],[676,672],[724,733],[634,629],[751,759],[828,852],[612,586],[703,769],[796,779],[606,600],[748,754],[897,791],[747,730],[1468,1481],[675,650],[463,452],[880,802],[614,597],[904,862],[717,746],[922,955],[544,527],[675,661],[567,557],[951,958],[552,539],[600,587],[614,588],[761,747],[737,735],[822,836],[761,731],[677,681],[1320,1311],[695,678],[1079,1019],[736,758],[822,814],[761,738],[694,693],[853,842],[610,609],[631,605],[798,839],[715,696],[647,647],[765,757],[806,829],[887,859],[645,594],[346,300],[609,596],[970,1039],[795,783],[840,824],[802,836],[815,800],[580,570],[742,738],[957,865],[935,939],[703,723],[1169,1240],[674,665],[490,520],[820,891],[640,650],[633,606],[914,991],[498,483],[527,497],[727,705],[903,941],[418,406],[757,782],[898,933],[1039,992],[800,805],[539,490],[619,622],[718,689],[608,616],[776,775],[512,486],[674,630],[1187,1004],[866,886],[756,843],[741,732],[486,474],[680,667],[953,925],[607,599],[715,735],[798,815],[950,815],[981,957],[694,661],[719,714],[901,930],[781,780],[423,409]],$=i=>document.getElementById(i),fmt=n=>(Math.round(n/50)*50).toLocaleString('en-AU');
+const cross=(k,t)=>{for(let i=1;i<F.length;i++)if(F[i][k]<=t){const a=F[i-1],b=F[i];return a[0]+(a[k]-t)/(a[k]-b[k])*(b[0]-a[0])}return F.at(-1)[0]};
+const txt=(x,y,s,f,a='start',w=500)=>`<text x="${x}" y="${y}" fill="${f}" text-anchor="${a}" style="font-weight:${w}">${s}</text>`;
+const fade=()=>{
+ const s=$('fade'),W=s&&s.clientWidth,H=s&&s.clientHeight,t=s?+$('eol').value:0,L=44,R=12,T0=22,B=42;if(!s||!W)return;
+ const x=c=>L+c/8000*(W-L-R),y=v=>T0+(100-v)/42*(H-T0-B),m=cross(1,t),lo=cross(2,t),hi=cross(3,t),p=(k,r=F)=>r.map(d=>x(d[0]).toFixed(1)+','+y(d[k]).toFixed(1)).join(' ');
+ let g='';for(const v of[100,90,80,70,60])g+=`<path d="M${L} ${y(v)}H${W-R}" stroke="#2b665b"/>`+txt(L-8,y(v)+4,v+'%','#c3dad1','end');
+ for(const c of W<560?[0,4000,8000]:[0,2000,4000,6000,8000])g+=txt(x(c),H-B+20,c.toLocaleString('en-AU'),'#c3dad1',c?c==8000?'end':'middle':'start');
+ g+=txt(L,14,'Capacity retained','#fff')+txt(W-R,H-4,'Charge–discharge cycles','#fff','end');
+ g+=`<polygon points="${p(3)} ${p(2,[...F].reverse())}" fill="#e6f5c8" opacity=".28"/><polyline points="${p(1)}" fill="none" stroke="#e6f5c8" stroke-width="4" stroke-linejoin="round"/>`;
+ g+=`<path d="M${L} ${y(t)}H${W-R}" stroke="#ff8a75" stroke-width="2" stroke-dasharray="6 5"/><path d="M${x(lo)} ${y(t)}H${x(hi)}" stroke="#ff8a75" stroke-width="7" stroke-linecap="round"/><circle cx="${x(m)}" cy="${y(t)}" r="8" fill="#fff" stroke="#ff8a75" stroke-width="4"/>`;
+ const end=x(hi)+190>W;g+=txt(end?W-R:x(hi)+12,y(t)-14,`${fmt(lo)} to ${fmt(hi)} cycles`,'#fff',end?'end':'start',600);
+ s.innerHTML=g;$('val').textContent=t+'%';$('eol').setAttribute('aria-valuetext',t+'%');
+ $('out').textContent=`On average, this simulated cell falls to ${t}% of its capacity after about ${fmt(m)} cycles.`};
+const tc=()=>{
+ const s=$('tc'),W=s&&s.clientWidth,H=s&&s.clientHeight,L=46,B=44,a=200,b=1300;if(!s||!W)return;
+ const x=v=>L+(v-a)/(b-a)*(W-L-12),y=v=>H-B-(v-a)/(b-a)*(H-B-26);let g='';
+ for(const v of[400,800,1200])g+=`<path d="M${L} ${y(v)}H${W-12}" stroke="var(--rule)"/>`+txt(L-8,y(v)+4,v,'var(--soft)','end')+txt(x(v),H-B+20,v,'var(--soft)','middle');
+ g+=T.filter(d=>d[0]<=b&&d[1]<=b).map(d=>`<circle cx="${x(d[0]).toFixed(1)}" cy="${y(d[1]).toFixed(1)}" r="4" fill="var(--mark)" opacity=".5"/>`).join('');
+ g+=`<path d="M${x(a)} ${y(a)}L${x(b)} ${y(b)}" stroke="var(--hot)" stroke-width="2"/>`+txt(L,14,'Predicted critical temperature (K)','var(--ink)')+txt(W-12,H-4,'Reference (K)','var(--ink)','end');
+ s.innerHTML=g};
+$('eol')&&$('eol').addEventListener('input',fade);
+const ro=new ResizeObserver(()=>{fade();tc()});['fade','tc'].forEach(i=>$(i)&&ro.observe($(i)));
+}
+</script>
+</body>
+</html>
