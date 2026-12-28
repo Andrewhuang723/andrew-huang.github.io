@@ -21,7 +21,7 @@ p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:4px;text-decorat
 .home .in{width:100%;max-width:880px;margin:0}
 .logo{width:56px;height:56px;margin-bottom:28px}
 .home h1{font-size:clamp(48px,9vw,96px);letter-spacing:-.02em}
-.home .tag{font-size:clamp(18px,2.2vw,23px);color:#dcebe4;margin-top:18px;max-width:34em}
+.home .tagline{font-size:clamp(18px,2.2vw,23px);color:#dcebe4;margin-top:18px;max-width:34em}
 .home nav{display:flex;flex-wrap:wrap;gap:4px 36px;margin-top:40px}
 .home nav a{font:600 clamp(22px,3vw,30px)/1.4 "Inter Tight",Inter,sans-serif;color:var(--lime);text-decoration:none;padding:6px 0}
 .home nav a:hover{text-decoration:underline;text-decoration-color:var(--coral)}
@@ -154,3 +154,6 @@ main>.pnext{margin-top:40px}
 .post figure img{background:#fff;padding:8px}
 .post .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
 .post:lang(zh){line-height:1.85;letter-spacing:.01em}
+.contact{display:flex;flex-wrap:wrap;gap:4px 0;margin-top:18px;font-size:16px;color:#dcebe4;max-width:none}
+.contact>*{padding:4px 0}.contact>*+*::before{content:"·";margin:0 12px;color:#7fa99d}
+.contact a{color:var(--lime);text-decoration:none}.contact a:hover{text-decoration:underline}
