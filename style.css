@@ -99,3 +99,4 @@ dl{margin:0}dt{font-weight:600}dd{margin:0 0 14px;color:var(--soft)}
 @media(max-width:480px){.bar nav{gap:0 18px}.bar a:first-child{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.bar,.filter,.end{display:none}.head,.top{background:none;color:#000}.head .sub,.top .sub,.note,.read h2{color:#000}}
+.adopt{margin-top:16px;padding:10px 14px;border-left:3px solid var(--hot);background:var(--card);border-radius:0 6px 6px 0}.adopt b{color:var(--mark)}
